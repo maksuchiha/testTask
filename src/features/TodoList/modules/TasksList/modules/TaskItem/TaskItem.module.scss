@@ -1,0 +1,46 @@
+@use "@styles/base/variables" as *;
+@use "@styles/base/mixins" as *;
+
+.TasksItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  padding: 3px 0;
+
+  &__info {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  &__name {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 600px;
+  }
+
+  &__remove {
+    width: 22px;
+    height: 22px;
+    border: 1px solid $black;
+  }
+}
+
+@include tablet {
+  .TasksItem {
+    &__name {
+      max-width: 450px;
+    }
+  }
+}
+
+@include mobile {
+  .TasksItem {
+    &__name {
+      max-width: clamp(200px, 65vw, 430px);
+    }
+  }
+}

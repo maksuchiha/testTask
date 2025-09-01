@@ -1,0 +1,43 @@
+@use "@styles/base/variables" as *;
+@use "@styles/base/mixins" as *;
+
+.button {
+	background: $white;
+	color: $blue;
+	padding: 10px 15px;
+	font-weight: 800;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition:
+		color 0.3s,
+		background-color 0.3s;
+	gap: 5px;
+	&_active {
+		background: $blue;
+		color: $white;
+		pointer-events: none;
+	}
+	&__content {
+		white-space: nowrap;
+	}
+	@include hoverDesktop {
+		&:hover {
+			background: $light-blue;
+		}
+		&:active {
+			background: $white;
+			transition:
+				color 0.1s,
+				background-color 0.1s;
+		}
+	}
+	@include hoverMobile {
+		&:active {
+			background: $light-blue;
+			transition:
+				color 0.1s,
+				background-color 0.1s;
+		}
+	}
+}
